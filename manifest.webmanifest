@@ -1,0 +1,9 @@
+{
+  "name": "India Car Cost Calculator",
+  "short_name": "Car Cost",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0a1020",
+  "theme_color": "#101a2e",
+  "description": "Manual India car on-road calculator with state and BH Series comparison."
+}

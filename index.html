@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a2e"><meta name="description" content="India car on-road price calculator comparing state registration and BH Series.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>India Car Cost Calculator</title>
+<style>
+:root{--bg:#0a1020;--panel:#141f35;--panel2:#1b2944;--line:#2b3b5d;--txt:#f4f7ff;--muted:#aab7d0;--blue:#83b1ff;--green:#52d6a0;--red:#ff8181;--gold:#f3c878}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(850px 460px at 10% -10%,#1b3964 0,transparent 60%),var(--bg);color:var(--txt);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+.wrap{max-width:1050px;margin:auto;padding:24px 15px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.eyebrow{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--blue);font-weight:800}h1{font-size:clamp(27px,5vw,40px);line-height:1.1;margin:8px 0}.sub{color:var(--muted);max-width:720px}.panel{background:linear-gradient(145deg,var(--panel),#10182b);border:1px solid var(--line);border-radius:17px;padding:18px;margin:15px 0}.panel h2{font-size:17px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field label{display:block;color:var(--muted);font-size:12px;font-weight:700;margin-bottom:5px}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:10px;background:#0b1427;color:var(--txt);padding:11px;font:inherit;min-width:0}.field input:focus,.field select:focus{outline:2px solid #83b1ff55;border-color:var(--blue)}.hint{font-size:11px;color:#8999b8;margin-top:4px}.wide{grid-column:1/-1}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}button{border:0;border-radius:10px;padding:10px 14px;background:#315d9b;color:white;font-weight:750;font:inherit;cursor:pointer}button.secondary{background:#263650;color:var(--txt)}button.danger{background:#62313a}.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}.result{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}.result.state{border-top:4px solid var(--red)}.result.bh{border-top:4px solid var(--green)}.result h3{margin:0;font-size:17px}.muted{color:var(--muted);font-size:12px}.total{font-size:clamp(25px,4vw,34px);font-weight:850;margin:8px 0 12px}.state .total{color:var(--red)}.bh .total{color:var(--green)}.line{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #ffffff12;font-size:13px}.line span{color:var(--muted)}.line strong{text-align:right}.note{border:1px solid var(--line);background:#101a2d;padding:12px;border-radius:11px;color:var(--muted);font-size:12px;margin-top:13px}.note b{color:var(--txt)}.pill{display:inline-block;border-radius:30px;background:#ffffff12;padding:3px 8px;font-size:11px;color:var(--muted)}.saved{display:grid;gap:8px}.saveditem{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0c1528;border:1px solid var(--line);border-radius:10px;padding:10px}.saveditem strong{display:block}.saveditem small{color:var(--muted)}.saveditem button{padding:6px 9px;font-size:12px}.foot{color:#8190ac;text-align:center;font-size:11px;margin-top:20px}
+@media(max-width:680px){.grid,.cards{grid-template-columns:1fr}.wide{grid-column:auto}.panel{padding:15px}.top{align-items:flex-start}}
+</style>
+</head>
+<body><main class="wrap">
+<header>
+ <div class="top"><div class="eyebrow">India · Manual vehicle data</div><span class="pill" id="connection">Checking connection…</span></div>
+ <h1>Car on-road price calculator</h1>
+ <p class="sub">Enter a car's price and compare state registration with BH Series. Save multiple cars locally and edit tax assumptions for any Indian state.</p>
+</header>
+<section class="panel">
+ <h2>1 · Vehicle details</h2>
+ <div class="grid">
+  <div class="field"><label for="brand">Brand</label><input id="brand" placeholder="e.g. Tata"></div>
+  <div class="field"><label for="model">Model</label><input id="model" placeholder="e.g. Nexon"></div>
+  <div class="field"><label for="variant">Variant</label><input id="variant" placeholder="e.g. Creative+ MT"></div>
+  <div class="field"><label for="price">Ex-showroom price (₹)</label><input id="price" type="number" min="0" step="100" value="756990"></div>
+  <div class="field"><label for="fuel">Fuel type</label><select id="fuel"><option value="petrol">Petrol / CNG / Hybrid</option><option value="diesel">Diesel</option><option value="electric">Electric</option></select></div>
+  <div class="field"><label for="gst">GST percentage for BH invoice calculation</label><input id="gst" type="number" min="0" max="100" step=".1" value="18"><div class="hint">Used to estimate invoice value excluding GST. Check the actual invoice.</div></div>
+ </div>
+</section>
+<section class="panel">
+ <h2>2 · Registration and additional charges</h2>
+ <div class="grid">
+  <div class="field"><label for="state">State / Union Territory registration</label><select id="state"></select></div>
+  <div class="field"><label for="stateRate">State road-tax rate (%)</label><input id="stateRate" type="number" min="0" max="100" step=".01" value="14"><div class="hint">Enter the applicable slab rate for this car and state.</div></div>
+  <div class="field"><label for="cess">State cess / additional tax (₹)</label><input id="cess" type="number" min="0" step="100" value="5000"><div class="hint">Use the current applicable amount; set to 0 if none.</div></div>
+  <div class="field"><label for="insurance">Insurance (₹)</label><input id="insurance" type="number" min="0" step="100" value="28000"></div>
+  <div class="field"><label for="otherState">State registration / HSRP / other charges (₹)</label><input id="otherState" type="number" min="0" step="100" value="0"></div>
+  <div class="field"><label for="otherBH">BH registration / other charges (₹)</label><input id="otherBH" type="number" min="0" step="100" value="0"></div>
+ </div>
+ <div class="actions"><button id="resetState" class="secondary" type="button">Load Telangana example rate</button><button id="save" type="button">Save this car</button></div>
+</section>
+<section class="panel">
+ <h2>3 · Estimated on-road comparison</h2>
+ <div class="cards">
+  <article class="result state"><h3 id="stateHeading">State registration</h3><div class="muted">Estimated one-time state road tax</div><div class="total" id="stateTotal">—</div>
+   <div class="line"><span>Ex-showroom</span><strong id="sPrice">—</strong></div><div class="line"><span>Road-tax rate</span><strong id="sRate">—</strong></div><div class="line"><span>State road tax</span><strong id="sTax">—</strong></div><div class="line"><span>Cess / additional tax</span><strong id="sCess">—</strong></div><div class="line"><span>Insurance</span><strong id="sIns">—</strong></div><div class="line"><span>Other charges</span><strong id="sOther">—</strong></div>
+  </article>
+  <article class="result bh"><h3>BH Series</h3><div class="muted">First two-year tax instalment</div><div class="total" id="bhTotal">—</div>
+   <div class="line"><span>Ex-showroom</span><strong id="bPrice">—</strong></div><div class="line"><span>Invoice value excluding GST</span><strong id="invoice">—</strong></div><div class="line"><span>BH tax rate</span><strong id="bRate">—</strong></div><div class="line"><span>BH tax for 2 years</span><strong id="bTax">—</strong></div><div class="line"><span>Insurance</span><strong id="bIns">—</strong></div><div class="line"><span>Other charges</span><strong id="bOther">—</strong></div>
+  </article>
+ </div>
+ <div class="note" id="summary">Enter a valid ex-showroom price.</div>
+</section>
+<section class="panel"><h2>4 · Saved cars on this device</h2><div id="saved" class="saved"><span class="muted">No saved cars yet.</span></div><div class="actions"><button class="secondary" id="export" type="button">Export saved cars (JSON)</button><button class="secondary" id="importBtn" type="button">Import saved cars</button><input id="importFile" type="file" accept="application/json" hidden></div></section>
+<div class="note"><b>Calculation notes:</b> This app does not fetch vehicle prices or certify live tax rates. Vehicle details and price are entered manually. State road-tax rates and cess must be checked against the relevant state transport department for the vehicle's price, fuel and age category. The displayed Telangana 14% rate is only an editable example for a new private car in the ₹5–10 lakh slab; its ₹5,000 cess is also an editable assumption. BH estimate uses (invoice value excluding GST × applicable BH rate × 1.25 × 2) ÷ 15, rounded up. BH rates: petrol/CNG/hybrid 8%, 10%, 12%; diesel adds 2 percentage points; electric subtracts 2 percentage points. BH eligibility is separate.</div>
+<div class="foot">Manual-data build · Saved entries stay in this browser · Installable when hosted on HTTPS</div>
+</main>
+<script>
+const states=["Andaman and Nicobar Islands","Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chandigarh","Chhattisgarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Goa","Gujarat","Haryana","Himachal Pradesh","Jammu and Kashmir","Jharkhand","Karnataka","Kerala","Ladakh","Lakshadweep","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Puducherry","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal"];
+const $=id=>document.getElementById(id), num=id=>Math.max(0,Number($(id).value)||0), fmt=x=>"₹"+Math.round(x).toLocaleString("en-IN");
+$("state").innerHTML=states.map(s=>`<option>${s}</option>`).join("");$("state").value="Telangana";
+const fields=["brand","model","variant","price","fuel","gst","state","stateRate","cess","insurance","otherState","otherBH"];
+function bhRate(invoice,fuel){let r=invoice<1e6?8:invoice<=2e6?10:12;if(fuel==="diesel")r+=2;if(fuel==="electric")r-=2;return r;}
+function calc(){
+ let p=num("price"),taxRate=num("stateRate"),cess=num("cess"),ins=num("insurance"),os=num("otherState"),ob=num("otherBH"),gst=num("gst"),inv=p/(1+gst/100),br=bhRate(inv,$("fuel").value);
+ let st=p*taxRate/100,bt=Math.ceil(inv*(br/100)*1.25*2/15),stotal=p+st+cess+ins+os,btotal=p+bt+ins+ob,valid=p>0;
+ $("stateHeading").textContent=$("state").value+" RTO";
+ const put=(id,v)=>$(id).textContent=valid?v:"—";
+ put("stateTotal",fmt(stotal));put("sPrice",fmt(p));put("sRate",taxRate+"%");put("sTax",fmt(st));put("sCess",fmt(cess));put("sIns",fmt(ins));put("sOther",fmt(os));
+ put("bhTotal",fmt(btotal));put("bPrice",fmt(p));put("invoice",fmt(inv));put("bRate",br+"%");put("bTax",fmt(bt));put("bIns",fmt(ins));put("bOther",fmt(ob));
+ let name=[ $("brand").value,$("model").value,$("variant").value].filter(Boolean).join(" ")||"This car";
+ $("summary").innerHTML=valid?`<b>${name}</b>: upfront difference is <b>${fmt(Math.abs(stotal-btotal))}</b>, with ${stotal>btotal?"BH showing the lower initial payment":"state registration showing the lower calculated amount"}. This is not a lifetime-cost comparison: future BH instalments remain payable.`:"Enter a valid ex-showroom price.";
+}
+fields.forEach(id=>$(id).addEventListener("input",calc));$("state").addEventListener("change",()=>{if($("state").value==="Telangana")$("stateRate").value=14;calc()});
+$("resetState").onclick=()=>{$("state").value="Telangana";$("stateRate").value=14;$("cess").value=5000;calc()};
+function readForm(){return Object.fromEntries(fields.map(k=>[k,$(k).value]));}
+function loadForm(d){fields.forEach(k=>{if(d[k]!==undefined)$(k).value=d[k]});calc();}
+function getSaved(){try{return JSON.parse(localStorage.getItem("indiaCarCosts")||"[]")}catch{return []}}
+function setSaved(a){localStorage.setItem("indiaCarCosts",JSON.stringify(a));renderSaved()}
+$("save").onclick=()=>{if(num("price")<=0){alert("Enter an ex-showroom price first.");return}let d=readForm();d.id=Date.now();d.label=[d.brand,d.model,d.variant].filter(Boolean).join(" ")||"Unnamed car";let a=getSaved();a.push(d);setSaved(a)};
+function renderSaved(){let a=getSaved();$("saved").innerHTML=a.length?a.map(d=>`<div class="saveditem"><div><strong>${escapeHtml(d.label||"Saved car")}</strong><small>${escapeHtml(d.state||"")} · ${fmt(Number(d.price)||0)}</small></div><div><button class="secondary" data-load="${d.id}">Load</button> <button class="danger" data-del="${d.id}">Delete</button></div></div>`).join(""):'<span class="muted">No saved cars yet.</span>'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("saved").onclick=e=>{let l=e.target.dataset.load,d=e.target.dataset.del;if(l){let x=getSaved().find(z=>String(z.id)===l);if(x)loadForm(x)}if(d)setSaved(getSaved().filter(z=>String(z.id)!==d))};
+$("export").onclick=()=>{let blob=new Blob([JSON.stringify(getSaved(),null,2)],{type:"application/json"}),u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="saved-car-costs.json";a.click();URL.revokeObjectURL(u)};
+$("importBtn").onclick=()=>$("importFile").click();
+$("importFile").onchange=async e=>{try{let a=JSON.parse(await e.target.files[0].text());if(!Array.isArray(a))throw Error();setSaved([...getSaved(),...a])}catch{alert("That file is not a valid saved-car JSON export.")}e.target.value=""};
+function status(){$("connection").textContent=navigator.onLine?"Online · manual data":"Offline · saved data available"}
+window.addEventListener("online",status);window.addEventListener("offline",status);status();calc();renderSaved();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script></body></html>
